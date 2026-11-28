@@ -10,6 +10,7 @@ import './styles/repair-jobs.css';
 import './styles/repair-inventory.css';
 import './styles/repair-billing.css';
 import './styles/instagram-reels.css';
+import './styles/motion.css';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Application root element was not found');

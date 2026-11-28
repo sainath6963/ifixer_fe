@@ -4,6 +4,7 @@ describe('shop contact details', () => {
   it('keeps unavailable contact actions absent instead of inventing details', () => {
     expect(parseShopDetails({})).toMatchObject({
       phone: '',
+      phoneDisplay: '',
       phoneHref: undefined,
       whatsappHref: undefined,
       address: '',
@@ -30,5 +31,15 @@ describe('shop contact details', () => {
   it('rejects unsafe links and invalid phone numbers', () => {
     expect(() => parseShopDetails({ VITE_SHOP_MAP_URL: 'javascript:alert(1)' })).toThrow();
     expect(() => parseShopDetails({ VITE_SHOP_PHONE: 'call-us' })).toThrow();
+  });
+
+  it('formats the Chakan contact number for display without changing the call link', () => {
+    expect(
+      parseShopDetails({ VITE_SHOP_PHONE: '+917276707273', VITE_SHOP_WHATSAPP: '+917276707273' }),
+    ).toMatchObject({
+      phoneDisplay: '+91 72767 07273',
+      phoneHref: 'tel:+917276707273',
+      whatsappHref: 'https://wa.me/917276707273',
+    });
   });
 });

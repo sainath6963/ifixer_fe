@@ -7,6 +7,7 @@ export const baseApi = createApi({
   baseQuery: csrfAwareBaseQuery,
   tagTypes: [
     'InstagramReel',
+    'RepairShowcase',
     'StoreConfig',
     'RepairCatalog',
     'RepairBooking',

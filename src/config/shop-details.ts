@@ -20,6 +20,7 @@ export function parseShopDetails(input: Record<string, unknown>) {
   const values = shopSchema.parse(input);
   return {
     phone: values.VITE_SHOP_PHONE,
+    phoneDisplay: values.VITE_SHOP_PHONE.replace(/^(\+91)(\d{5})(\d{5})$/, '$1 $2 $3'),
     phoneHref: values.VITE_SHOP_PHONE ? `tel:${values.VITE_SHOP_PHONE}` : undefined,
     whatsappHref: values.VITE_SHOP_WHATSAPP
       ? `https://wa.me/${values.VITE_SHOP_WHATSAPP.replace(/^\+/, '')}`

@@ -53,6 +53,16 @@ const fixtureCatalog = (): RepairCatalog => ({
 function bookingFixture(input?: BookingInput): RepairBooking {
   return {
     reference,
+    ...(input?.policyConsent
+      ? {
+          policyConsent: {
+            version: input.policyConsent.version,
+            language: input.policyConsent.language,
+            acceptedAt: new Date().toISOString(),
+            recordedBy: 'CUSTOMER' as const,
+          },
+        }
+      : {}),
     customerName: input?.customerName ?? 'Test Customer',
     phone: input?.phone ?? '+919876543210',
     deviceLabel: input?.modelId
@@ -103,6 +113,7 @@ async function fillUnknownPhone(page: Page) {
     .fill('The phone display flickers after a fall.');
   await page.getByLabel('Your name', { exact: true }).fill('Test Customer');
   await page.getByLabel('Phone with country code').fill('+919876543210');
+  await page.locator('.repair-policy-consent__check input').check();
 }
 
 for (const width of [360, 390, 768, 1440]) {
@@ -159,6 +170,7 @@ for (const width of [360, 390, 768, 1440]) {
       .fill('The phone display flickers after a fall.');
     await page.getByLabel('Your name', { exact: true }).fill('Test Customer');
     await page.getByLabel('Phone with country code').fill('+919876543210');
+    await page.locator('.repair-policy-consent__check input').check();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
       true,
     );
@@ -252,6 +264,68 @@ test('an uncertain submission survives reload and retries with the same operatio
   await expect(page.getByRole('heading', { name: 'Your next step is on its way.' })).toBeVisible();
   expect(inputs).toHaveLength(2);
   expect(inputs[0]).toEqual(inputs[1]);
+});
+
+test('policy consent is explicit, resets when the language changes, and is included in the booking', async ({
+  page,
+}) => {
+  await install(page);
+  let input: BookingInput | undefined;
+  await page.route('**/api/v1/repair/bookings', async (route) => {
+    input = route.request().postDataJSON() as BookingInput;
+    await route.fulfill({ status: 201, json: { booking: bookingFixture(input) } });
+  });
+  await page.goto('/book-repair');
+  const checkbox = page.locator('.repair-policy-consent__check input');
+  await expect(checkbox).not.toBeChecked();
+  await fillUnknownPhone(page);
+  await page.getByRole('combobox', { name: 'Policy language / पॉलिसीची भाषा' }).selectOption('mr');
+  await expect(checkbox).not.toBeChecked();
+  await page.getByRole('button', { name: 'Request a repair', exact: true }).click();
+  expect(input).toBeUndefined();
+  const link = page.locator('.repair-policy-consent a');
+  await expect(link).toHaveAttribute('href', '/water-damage-policy?lang=mr&version=2026-10-06.1');
+  await expect(link).toHaveAttribute('target', '_blank');
+  const [policy] = await Promise.all([page.waitForEvent('popup'), link.click()]);
+  await expect(
+    policy.getByRole('heading', { name: 'वॉटर डॅमेज पॉलिसी', exact: true }),
+  ).toBeVisible();
+  await expect(
+    policy.getByRole('heading', { name: 'भविष्यातील समस्या', exact: true }),
+  ).toBeVisible();
+  await policy.close();
+  await checkbox.check();
+  await page.getByRole('button', { name: 'Request a repair', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Your next step is on its way.' })).toBeVisible();
+  expect(input?.policyConsent).toEqual({ accepted: true, version: '2026-10-06.1', language: 'mr' });
+});
+
+test('an old pending request rejected for missing consent becomes editable without inventing acceptance', async ({
+  page,
+}) => {
+  await install(page);
+  let calls = 0;
+  await page.route('**/api/v1/repair/bookings', async (route) => {
+    calls++;
+    if (calls === 1) await route.abort('failed');
+    else
+      await route.fulfill({
+        status: 400,
+        json: {
+          code: 'WATER_DAMAGE_CONSENT_REQUIRED',
+          message: 'Read and accept the current water damage policy before submitting.',
+        },
+      });
+  });
+  await page.goto('/book-repair');
+  await fillUnknownPhone(page);
+  await page.getByRole('button', { name: 'Request a repair', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Retry this request' })).toBeVisible();
+  await page.reload();
+  await page.getByRole('button', { name: 'Retry this request' }).click();
+  await expect(page.getByLabel('Your name', { exact: true })).toBeEnabled();
+  await expect(page.locator('.repair-policy-consent__check input')).not.toBeChecked();
+  await expect(page.getByRole('button', { name: 'Request a repair', exact: true })).toBeVisible();
 });
 
 test('staff saves and archives an indicative service using integer paise and its loaded version', async ({

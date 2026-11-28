@@ -1,0 +1,85 @@
+.repair-policy {
+  max-width: 60rem;
+  padding: clamp(2rem, 6vw, 5rem) var(--space-page);
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.repair-policy__heading h1 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.15;
+  margin: 1rem 0;
+}
+.repair-policy__heading > p:last-of-type {
+  color: var(--color-muted);
+}
+.repair-policy__languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.5rem 0 2rem;
+}
+.repair-policy__languages button {
+  min-height: 44px;
+  min-width: 100px;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--color-line);
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.repair-policy__languages button[aria-pressed='true'] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+.repair-policy h2 {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 0.7rem;
+}
+.repair-policy p:not(.repair-eyebrow) {
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+.repair-policy__notice,
+.repair-policy__gasket {
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  background: var(--color-surface);
+}
+.repair-policy__notice {
+  border-top: 3px solid var(--color-accent-strong);
+}
+.repair-policy__risk {
+  margin-top: 1rem;
+  color: var(--color-muted);
+}
+.repair-policy__terms {
+  margin: 1rem 0;
+  padding-left: 1.6rem;
+}
+.repair-policy__terms li {
+  padding: 1.5rem 0 1.5rem 0.4rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.repair-policy__terms li::marker {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.repair-policy[lang='mr'] .repair-policy__terms {
+  list-style-type: devanagari;
+}
+.repair-policy[lang='mr'] h1 {
+  line-height: 1.5;
+}
+.repair-policy__gasket {
+  margin-top: 2rem;
+  background: var(--color-accent);
+}

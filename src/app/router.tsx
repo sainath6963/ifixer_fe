@@ -18,6 +18,7 @@ export const router = createBrowserRouter([
       { path: 'book-repair/:reference', lazy: () => import('@/pages/repair-booking-page') },
       { path: 'about', lazy: () => import('@/pages/about-page') },
       { path: 'contact', lazy: () => import('@/pages/contact-page') },
+      { path: 'water-damage-policy', lazy: () => import('@/pages/water-damage-policy-page') },
       { path: 'reels', lazy: () => import('@/pages/reels-page') },
       { path: 'catalog', lazy: () => import('@/pages/catalog-page') },
       { path: 'products/:slug', lazy: () => import('@/pages/product-detail-page') },
@@ -58,6 +59,7 @@ export const router = createBrowserRouter([
             children: [
               { index: true, lazy: () => import('@/pages/admin-dashboard-page') },
               { path: 'repair/reels', lazy: () => import('@/pages/admin-instagram-reels-page') },
+              { path: 'repair/showcase', lazy: () => import('@/pages/admin-repair-showcase-page') },
               { path: 'repair/billing', lazy: () => import('@/pages/admin-repair-billing-page') },
               {
                 path: 'repair/jobs/:number/billing/print',

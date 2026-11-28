@@ -17,6 +17,7 @@ export interface CatalogEntry {
 }
 export type RepairCatalog = Record<CatalogKind, CatalogEntry[]>;
 export interface BookingInput {
+  policyConsent?: { accepted: boolean; version: string; language: 'en' | 'mr' };
   idempotencyKey: string;
   manageToken: string;
   customerName: string;
@@ -30,6 +31,13 @@ export interface BookingInput {
   requestedVisitAt?: string;
 }
 export interface RepairBooking {
+  policyConsent?: {
+    version: string;
+    language: 'en' | 'mr';
+    acceptedAt: string;
+    recordedBy: 'CUSTOMER' | 'STAFF';
+    recordedByAdminId?: string;
+  };
   jobNumber?: string;
   reference: string;
   customerName: string;

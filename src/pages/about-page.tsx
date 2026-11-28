@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PageMeta } from '@/app/components/page-meta';
+import { BrandLogo } from '@/app/components/brand-logo';
 
 const principles = [
   [
@@ -39,7 +40,9 @@ export function Component() {
         </p>
       </section>
       <section className="repair-about-note">
-        <span aria-hidden="true">iF</span>
+        <span aria-hidden="true">
+          <BrandLogo />
+        </span>
         <div>
           <p className="repair-eyebrow">REPAIR. RECONNECT.</p>
           <h2>

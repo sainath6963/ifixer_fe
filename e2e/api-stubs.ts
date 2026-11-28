@@ -19,6 +19,22 @@ const emptyPage = {
   totalPages: 0,
 };
 
+const showcaseItems = [
+  ['screen', 'Screen & display'],
+  ['battery', 'Battery replacement'],
+  ['charging', 'Charging & power'],
+  ['audio', 'Speaker & microphone'],
+  ['camera', 'Camera & lens'],
+  ['diagnosis', 'Not sure what’s wrong?'],
+].map(([slug, title], index) => ({
+  id: String(index + 1).padStart(24, '0'),
+  slug,
+  title,
+  summary: 'A careful assessment for your phone.',
+  description: 'We assess the fault and explain your repair options before you decide.',
+  sortOrder: index + 1,
+}));
+
 async function json(route: Route, status: number, body: object): Promise<void> {
   await route.fulfill({
     status,
@@ -48,6 +64,11 @@ export async function installAnonymousApiStubs(page: Page): Promise<void> {
 
     if (pathname.endsWith('/repair/reels')) {
       await json(route, 200, emptyPage);
+      return;
+    }
+
+    if (pathname.endsWith('/repair/showcase-services')) {
+      await json(route, 200, { items: showcaseItems });
       return;
     }
 

@@ -1,5 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  WATER_DAMAGE_POLICY_VERSION,
+  waterDamagePolicy,
+} from '@/features/repair/water-damage-policy';
 import { useCreateRepairBookingMutation, useRepairCatalogQuery } from './repair-api';
 import {
   formatVisit,
@@ -43,6 +47,11 @@ export function BookingForm({
   const [create, request] = useCreateRepairBookingMutation();
   const storageKey = `ifixer:pending-booking:${admin ? 'staff' : 'customer'}`;
   const [pending, setPending] = useState(() => readPending(storageKey));
+  const [policyAccepted, setPolicyAccepted] = useState(pending?.policyConsent?.accepted ?? false);
+  const [policyLanguage, setPolicyLanguage] = useState<'en' | 'mr'>(
+    pending?.policyConsent?.language ?? 'en',
+  );
+  const policy = waterDamagePolicy[policyLanguage];
   const [credentials, setCredentials] = useState(newBookingCredentials);
   const [customerName, setName] = useState(pending?.customerName ?? '');
   const [phone, setPhone] = useState(pending?.phone ?? '');
@@ -71,6 +80,10 @@ export function BookingForm({
   async function submit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setError('');
+    if (!pending && !policyAccepted) {
+      setError('Read and accept the water damage policy before submitting.');
+      return;
+    }
     const input = pending ?? {
       ...credentials,
       customerName: customerName.trim(),
@@ -82,6 +95,11 @@ export function BookingForm({
       deviceDescription: modelId ? undefined : deviceDescription.trim(),
       issue: issue.trim(),
       requestedVisitAt: visitToIso(visit),
+      policyConsent: {
+        accepted: policyAccepted,
+        version: WATER_DAMAGE_POLICY_VERSION,
+        language: policyLanguage,
+      },
     };
     setPending(input);
     storePending(storageKey, input);
@@ -97,7 +115,12 @@ export function BookingForm({
         failure &&
         typeof failure === 'object' &&
         'status' in failure &&
-        !pending &&
+        (!pending ||
+          ('data' in failure &&
+            failure.data &&
+            typeof failure.data === 'object' &&
+            'code' in failure.data &&
+            failure.data.code === 'WATER_DAMAGE_CONSENT_REQUIRED')) &&
         typeof failure.status === 'number' &&
         failure.status >= 400 &&
         failure.status < 500
@@ -105,6 +128,7 @@ export function BookingForm({
         setPending(null);
         storePending(storageKey, null);
         setCredentials(newBookingCredentials());
+        if (pending) setPolicyAccepted(false);
       }
     }
   }
@@ -149,6 +173,8 @@ export function BookingForm({
               setIssue('');
               setDevice('');
               setVisit('');
+              setPolicyAccepted(false);
+              setPolicyLanguage('en');
               setCredentials(newBookingCredentials());
             }}
           >
@@ -308,6 +334,51 @@ export function BookingForm({
           All visit times use India Standard Time (IST). A preferred time is a request; please wait
           for confirmation before visiting.
         </p>
+      </fieldset>
+      <fieldset className="repair-policy-consent" disabled={request.isLoading || Boolean(pending)}>
+        <legend>03 / Water damage policy</legend>
+        <label className="repair-field">
+          Policy language / पॉलिसीची भाषा
+          <select
+            value={policyLanguage}
+            onChange={(event) => {
+              setPolicyLanguage(event.target.value === 'mr' ? 'mr' : 'en');
+              setPolicyAccepted(false);
+            }}
+          >
+            <option value="en">English</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </label>
+        <p className="repair-price-note" lang={policyLanguage}>
+          {policy.scope}
+        </p>
+        <Link
+          className="repair-text-link"
+          lang={policyLanguage}
+          target="_blank"
+          rel="noopener noreferrer"
+          to={`/water-damage-policy?lang=${policyLanguage}&version=${WATER_DAMAGE_POLICY_VERSION}`}
+        >
+          {policyLanguage === 'mr'
+            ? 'संपूर्ण पॉलिसी वाचा (नवीन टॅब)'
+            : 'Read the full policy (opens in a new tab)'}{' '}
+          ↗
+        </Link>
+        <label className="repair-policy-consent__check" lang={policyLanguage}>
+          <input
+            type="checkbox"
+            required
+            checked={policyAccepted}
+            onChange={(event) => setPolicyAccepted(event.target.checked)}
+          />
+          <span>{admin ? policy.staffAcceptance : policy.acceptance}</span>
+        </label>
+        {admin && (
+          <p className="repair-price-note">
+            Record this only after the customer has read and agreed to the terms.
+          </p>
+        )}
       </fieldset>
       {error && (
         <p className="repair-form-error" role="alert">

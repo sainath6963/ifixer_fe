@@ -66,10 +66,10 @@ test('mobile navigation opens, closes on Escape, and navigates without animation
   await page.getByRole('button', { name: 'Menu' }).click();
   await page
     .getByRole('navigation', { name: 'Mobile navigation' })
-    .getByRole('link', { name: 'About iFixer' })
+    .getByRole('link', { name: 'Our Story' })
     .click();
-  await expect(page).toHaveURL(/\/about$/);
-  await expect(page.getByRole('heading', { level: 1, name: /Good phones deserve/i })).toBeVisible();
+  await expect(page).toHaveURL(/\/story$/);
+  await expect(page.getByRole('heading', { level: 1, name: /Behind the repair/i })).toBeVisible();
 });
 
 test('offline state is explicit and clears when the connection returns', async ({

@@ -158,6 +158,35 @@ function BookingDetails({ reference, admin }: { reference: string; admin: boolea
               )}
             </dl>
           </div>
+          <section className="repair-form-notice" aria-labelledby="booking-policy-consent">
+            <h2 id="booking-policy-consent">Water damage policy consent</h2>
+            {booking.policyConsent ? (
+              <>
+                <p>
+                  Accepted {formatVisit(booking.policyConsent.acceptedAt)} ·{' '}
+                  {booking.policyConsent.language === 'mr' ? 'मराठी' : 'English'}
+                </p>
+                <p>
+                  {booking.policyConsent.recordedBy === 'STAFF'
+                    ? 'Customer agreement recorded by staff.'
+                    : 'Accepted by the customer during booking.'}
+                </p>
+                <Link
+                  className="repair-text-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  to={`/water-damage-policy?version=${encodeURIComponent(booking.policyConsent.version)}&lang=${booking.policyConsent.language}`}
+                >
+                  Read accepted policy · {booking.policyConsent.version} ↗
+                </Link>
+              </>
+            ) : (
+              <p>
+                No online policy consent was recorded for this booking. Confirm the applicable terms
+                with the customer before opening a water-damaged iPhone.
+              </p>
+            )}
+          </section>
           {admin && booking.jobNumber && (
             <Link className="repair-button" to={`/admin/repair/jobs/${booking.jobNumber}`}>
               Open job card

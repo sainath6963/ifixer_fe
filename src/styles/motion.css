@@ -1,0 +1,779 @@
+/* iFixer motion language: real workshop photography, layered depth and an optional ambient rhythm. */
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.66rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.motion-toggle > span:first-child {
+  font-size: 0.85rem;
+}
+.motion-toggle:disabled {
+  cursor: default;
+  color: var(--color-muted);
+}
+.motion-toggle__state {
+  opacity: 0.7;
+}
+.motion-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--color-accent-strong);
+  z-index: 100;
+  pointer-events: none;
+  transform: scaleX(var(--reading-progress, 0));
+  transform-origin: left;
+}
+.workshop-scene {
+  min-width: 0;
+  position: relative;
+  min-height: 640px;
+  perspective: 1200px;
+  isolation: isolate;
+}
+.workshop-scene__grid {
+  position: absolute;
+  inset: 8% -2% 10% 4%;
+  background-image: radial-gradient(#10483f35 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(135deg, transparent, #000 30%, #000 70%, transparent);
+  pointer-events: none;
+  z-index: -1;
+}
+.workshop-scene__halo {
+  position: absolute;
+  width: 84%;
+  aspect-ratio: 1;
+  top: 15%;
+  left: 8%;
+  border: 1px solid #10483f28;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 30px #d9c8ac30,
+    0 0 0 60px #d9c8ac16;
+  z-index: -1;
+}
+.workshop-scene__location {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--color-muted);
+}
+.workshop-scene__depth {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.workshop-photo {
+  position: absolute;
+  margin: 0;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #10483f25;
+  box-shadow: 0 25px 55px -28px #103b3355;
+  border-radius: 5px;
+}
+.workshop-photo__window {
+  overflow: hidden;
+  border-radius: 2px;
+}
+.workshop-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.workshop-photo figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.25rem 0.15rem;
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+}
+.workshop-photo figcaption > span:last-child {
+  font-size: 0.95rem;
+}
+.workshop-photo--portrait {
+  width: 70%;
+  top: 7%;
+  right: 3%;
+  transform: rotate(4deg);
+}
+.workshop-photo--portrait .workshop-photo__window {
+  aspect-ratio: 4 / 5;
+}
+.workshop-photo--portrait img {
+  object-position: 50% 58%;
+}
+.workshop-photo--space {
+  width: 55%;
+  left: -2%;
+  bottom: 7%;
+  transform: translateZ(50px) rotate(-7deg);
+}
+.workshop-photo--space .workshop-photo__window {
+  aspect-ratio: 4 / 3;
+}
+.workshop-scene__seal {
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  top: 5%;
+  left: 4%;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-accent);
+  box-shadow: 0 10px 24px #10483f20;
+  transform: translateZ(65px);
+}
+.workshop-scene__seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: currentcolor;
+  font-size: 10px;
+  letter-spacing: 1.3px;
+}
+.workshop-scene__seal > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 2.6rem var(--font-display);
+}
+.workshop-scene__note {
+  position: absolute;
+  bottom: -1rem;
+  right: 3%;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.workshop-scene__note p {
+  font-size: 0.7rem;
+  line-height: 1.6;
+}
+.workshop-scene__note em {
+  font: italic 1.15rem var(--font-display);
+}
+.workshop-scene__spark {
+  font-size: 2.2rem;
+  color: var(--color-accent-strong);
+}
+.repair-ticker {
+  overflow: hidden;
+  padding-block: 1.25rem;
+  background: var(--color-primary);
+  color: var(--color-accent);
+  border-block: 1px solid #d9c8ac30;
+}
+.repair-ticker__track {
+  display: flex;
+  width: max-content;
+}
+.repair-ticker__copy {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+.repair-ticker__copy > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3rem;
+  padding-right: 3rem;
+  font-size: 0.83rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+}
+.repair-ticker__copy i {
+  font-size: 1.5rem;
+  font-style: normal;
+}
+.repair-lab {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  padding-top: 1rem;
+}
+.repair-lab .phone-scene {
+  min-height: 570px;
+}
+.repair-lab__copy > p:not(.repair-eyebrow) {
+  max-width: 30rem;
+  color: var(--color-muted);
+  line-height: 1.9;
+  font-size: 0.9rem;
+  margin-top: 1.4rem;
+}
+.repair-lab__steps {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 2rem;
+}
+.repair-lab__steps li {
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid var(--color-line);
+  padding-block: 0.8rem;
+  font-size: 0.8rem;
+}
+.repair-lab__steps span {
+  color: var(--color-accent-strong);
+  font-size: 0.65rem;
+  font-variant-numeric: tabular-nums;
+}
+.phone-scene__assembly {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.phone-scene__backplate,
+.phone-scene__circuit {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #d9c8ac80;
+  border-radius: 32px;
+}
+.phone-scene__backplate {
+  background: linear-gradient(145deg, #32695a, #132f29);
+  transform: translate(42px, 16px) rotate(-8deg);
+  box-shadow: 12px 12px 25px #001c2140;
+}
+.phone-scene__circuit {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 18px, #d9c8ac25 18px 19px),
+    repeating-linear-gradient(0deg, #225346 0 20px, #d9c8ac25 20px 21px);
+  transform: translate(21px, 8px) rotate(-10deg);
+}
+.phone-scene__circuit span {
+  position: absolute;
+  width: 38px;
+  height: 45px;
+  background: #142e27;
+  border: 2px solid #a99a79;
+  border-radius: 3px;
+  top: 40px;
+  right: 20px;
+}
+.phone-scene__circuit span:nth-child(2) {
+  top: 115px;
+  right: 55px;
+}
+.phone-scene__circuit span:nth-child(3) {
+  top: 210px;
+  right: 30px;
+  width: 72px;
+  height: 110px;
+}
+.phone-scene__circuit span:nth-child(4) {
+  top: 330px;
+  right: 65px;
+  height: 18px;
+}
+.phone-scene__orbit--two {
+  border-style: dashed;
+}
+.repair-phone__screen::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: -100% -40%;
+  background: linear-gradient(140deg, transparent 40%, #ffffff55 48%, transparent 56%);
+  transform: translateY(-40%);
+}
+.repair-page-heading,
+.repair-about-note,
+.repair-closing,
+.repair-contact-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.repair-page-heading::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  width: clamp(180px, 28vw, 400px);
+  aspect-ratio: 1;
+  right: 5%;
+  top: 12%;
+  border: 1px solid #10483f15;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 28px #d9c8ac18,
+    0 0 0 56px #d9c8ac12;
+  z-index: -1;
+}
+.repair-closing::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  aspect-ratio: 1;
+  border: 1px solid #d9c8ac25;
+  border-radius: 50%;
+  right: -150px;
+  top: -180px;
+  box-shadow:
+    0 0 0 50px #d9c8ac08,
+    0 0 0 100px #d9c8ac05;
+  z-index: -1;
+  pointer-events: none;
+}
+.repair-header .desktop-nav a {
+  position: relative;
+}
+.repair-header .desktop-nav a::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.repair-header .desktop-nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .repair-site[data-motion='on'] [data-revealed='true'] {
+    animation: motion-rise 900ms var(--reveal-delay, 0ms) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .repair-site[data-motion='on'] [data-revealed='true'][data-reveal='side'] {
+    animation-name: motion-side;
+  }
+  .repair-site[data-motion='on'] [data-revealed='true'][data-reveal='photo'] {
+    animation-name: motion-photo;
+  }
+  .repair-site[data-motion='on'] [data-reveal]:focus-within,
+  .repair-site[data-motion='on'] [data-reveal]:target {
+    animation: none;
+  }
+  .repair-site[data-motion='on'] .workshop-scene__depth {
+    transform: translateY(var(--scroll-shift, 0px)) rotateX(var(--depth-x, 0deg))
+      rotateY(var(--depth-y, 0deg));
+    transition: transform 450ms ease-out;
+  }
+  .workshop-scene__seal svg {
+    animation: motion-spin 26s linear infinite;
+  }
+  .workshop-scene__halo {
+    animation: motion-breathe 9s ease-in-out infinite;
+  }
+  .workshop-scene__spark {
+    animation: motion-spin 18s linear infinite reverse;
+  }
+  .repair-ticker__track {
+    animation: motion-marquee 38s linear infinite;
+  }
+  .phone-scene__assembly {
+    animation: motion-phone-float 8s ease-in-out infinite;
+  }
+  .phone-scene__backplate {
+    animation: motion-backplate 8s ease-in-out infinite;
+  }
+  .phone-scene__circuit {
+    animation: motion-circuit 8s ease-in-out infinite;
+  }
+  .phone-scene__orbit--one {
+    animation: motion-breathe 10s ease-in-out infinite;
+  }
+  .phone-scene__orbit--two {
+    animation: motion-spin 70s linear infinite;
+  }
+  .phone-scene__chip {
+    animation: motion-chip-float 6s ease-in-out infinite;
+  }
+  .phone-scene__chip--battery {
+    animation-delay: -3s;
+  }
+  .repair-phone__screen::after {
+    animation: motion-scan 7s ease-in-out infinite;
+  }
+  .repair-page-heading::after {
+    animation: motion-heading-orbit 18s ease-in-out infinite;
+  }
+  .repair-closing::before {
+    animation: motion-breathe 12s ease-in-out infinite;
+  }
+  .repair-site .motion-loop,
+  .repair-site .motion-loop::after,
+  .repair-site .motion-loop::before,
+  .repair-site .repair-page-heading::after,
+  .repair-site .repair-closing::before {
+    animation-play-state: paused;
+  }
+  .repair-site[data-motion='on'] [data-in-view='true'] .motion-loop,
+  .repair-site[data-motion='on'] [data-in-view='true'] .motion-loop::after,
+  .repair-site[data-motion='on'] .repair-page-heading[data-in-view='true']::after,
+  .repair-site[data-motion='on'] .repair-closing[data-in-view='true']::before {
+    animation-play-state: running;
+  }
+  .repair-site[data-tab-hidden='true'] *,
+  .repair-site[data-tab-hidden='true'] *::after,
+  .repair-site[data-tab-hidden='true'] *::before {
+    animation-play-state: paused !important;
+  }
+  .repair-site[data-motion='on'] .repair-header .brand-logo {
+    transition: transform 600ms ease;
+  }
+  .repair-site[data-motion='on'] .repair-header .brand:hover .brand-logo {
+    transform: translateY(-2px) rotate(-1deg);
+  }
+  .repair-site[data-motion='on'] .repair-header .desktop-nav a::after {
+    transition: transform 350ms ease;
+  }
+  .repair-site[data-motion='on'] .repair-header .desktop-nav a:hover::after {
+    transform: scaleX(1);
+  }
+  .repair-site[data-motion='on'] .mobile-nav[data-open='true'] a {
+    animation: motion-side 500ms backwards;
+  }
+  .repair-site[data-motion='on'] .mobile-nav[data-open='true'] a:nth-child(2n) {
+    animation-delay: 70ms;
+  }
+  .repair-site[data-motion='on'] .mobile-nav[data-open='true'] a:nth-child(3n) {
+    animation-delay: 140ms;
+  }
+  .repair-site[data-motion='on'] .repair-button,
+  .repair-site[data-motion='on'] .repair-jump-links a,
+  .repair-site[data-motion='on'] .repair-principle,
+  .repair-site[data-motion='on'] .repair-contact-options > *,
+  .repair-site[data-motion='on'] .workshop-photo img {
+    transition:
+      transform 550ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 550ms ease,
+      background 300ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .repair-site[data-motion='on'] .repair-service-card:hover {
+      transform: perspective(1000px) translateY(-6px) rotateX(3deg);
+      box-shadow: 0 15px 35px -25px #10483f70;
+    }
+    .repair-site[data-motion='on'] .repair-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px -8px #10483f70;
+    }
+    .repair-site[data-motion='on'] .repair-jump-links a:hover {
+      transform: translateY(-3px) rotate(-1deg);
+    }
+    .repair-site[data-motion='on'] .repair-principle:hover,
+    .repair-site[data-motion='on'] .repair-contact-options > a:hover {
+      transform: translateY(-5px);
+    }
+    .repair-site[data-motion='on'] .workshop-photo:hover img {
+      transform: scale(1.045);
+    }
+  }
+}
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    translate: 0 36px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes motion-side {
+  from {
+    opacity: 0;
+    translate: 30px 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes motion-photo {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    scale: 0.94;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes motion-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes motion-breathe {
+  50% {
+    scale: 1.06;
+    translate: 0 -10px;
+  }
+}
+@keyframes motion-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes motion-phone-float {
+  50% {
+    translate: 0 -14px;
+    rotate: 2deg;
+  }
+}
+@keyframes motion-backplate {
+  50% {
+    transform: translate(72px, 24px) rotate(-3deg);
+  }
+}
+@keyframes motion-circuit {
+  50% {
+    transform: translate(37px, 12px) rotate(-7deg);
+  }
+}
+@keyframes motion-chip-float {
+  50% {
+    translate: 0 -9px;
+  }
+}
+@keyframes motion-scan {
+  0%,
+  20% {
+    transform: translateY(-40%);
+  }
+  70%,
+  100% {
+    transform: translateY(50%);
+  }
+}
+@keyframes motion-heading-orbit {
+  50% {
+    translate: 18px -15px;
+    scale: 1.08;
+  }
+}
+
+/* The manual switch and system setting stop all decorative motion, including legacy effects. */
+.repair-site[data-motion='off'] *,
+.repair-site[data-motion='off'] *::before,
+.repair-site[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+.repair-site[data-motion='off'] .workshop-scene__depth,
+.repair-site[data-motion='off'] .phone-scene__device {
+  transform: none;
+}
+.repair-site[data-motion='off'] .motion-progress {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .repair-site *,
+  .repair-site *::before,
+  .repair-site *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 1100px) {
+  .workshop-scene {
+    min-height: 540px;
+  }
+  .workshop-scene__seal {
+    width: 92px;
+    height: 92px;
+  }
+  .workshop-scene__note {
+    bottom: 0;
+  }
+  .repair-header .desktop-nav {
+    gap: 1rem;
+  }
+  .repair-lab .phone-scene {
+    min-height: 510px;
+  }
+}
+@media (min-width: 701px) and (max-width: 960px) {
+  .workshop-scene {
+    min-height: 510px;
+  }
+  .workshop-photo--portrait {
+    width: 86%;
+    top: 9%;
+    right: 0;
+  }
+  .workshop-photo--space {
+    width: 70%;
+    left: -4%;
+    bottom: 9%;
+  }
+  .workshop-scene__seal {
+    top: 4%;
+    left: -5%;
+    width: 82px;
+    height: 82px;
+  }
+  .workshop-scene__note {
+    right: 0;
+    bottom: 0;
+  }
+  .workshop-scene__note p {
+    font-size: 0.65rem;
+  }
+  .workshop-scene__note em {
+    font-size: 0.95rem;
+  }
+  .repair-lab {
+    gap: 2rem;
+  }
+}
+@media (max-width: 700px) {
+  .repair-header .header-actions {
+    gap: 0.55rem;
+  }
+  .motion-toggle {
+    font-size: 0.61rem;
+    padding-inline: 0.6rem;
+  }
+  .motion-toggle__state {
+    display: none;
+  }
+  .workshop-scene {
+    min-height: 0;
+    aspect-ratio: 0.85;
+    margin-block: 0.4rem 1rem;
+  }
+  .workshop-scene__location {
+    top: 0;
+    right: 0;
+    font-size: 0.45rem;
+  }
+  .workshop-photo--portrait {
+    width: 71%;
+    right: 3%;
+    top: 8%;
+  }
+  .workshop-photo--space {
+    width: 58%;
+    left: 0;
+    bottom: 9%;
+  }
+  .workshop-photo {
+    padding: 5px;
+  }
+  .workshop-photo figcaption {
+    font-size: 0.38rem;
+    letter-spacing: 0.08em;
+    padding-top: 0.35rem;
+  }
+  .workshop-scene__seal {
+    width: 77px;
+    height: 77px;
+    left: 1%;
+    top: 3%;
+  }
+  .workshop-scene__seal > span {
+    font-size: 1.8rem;
+  }
+  .workshop-scene__note {
+    right: 0;
+    bottom: 0;
+    gap: 0.45rem;
+  }
+  .workshop-scene__note p {
+    font-size: 0.6rem;
+  }
+  .workshop-scene__note em {
+    font-size: 0.92rem;
+  }
+  .workshop-scene__spark {
+    font-size: 1.7rem;
+  }
+  .repair-ticker {
+    padding-block: 0.8rem;
+  }
+  .repair-ticker__copy > span {
+    font-size: 0.65rem;
+    gap: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  .repair-ticker__copy i {
+    font-size: 1.2rem;
+  }
+  .repair-lab {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+  .repair-lab .phone-scene {
+    min-height: 450px;
+  }
+  .repair-page-heading::after {
+    right: -20%;
+    opacity: 0.7;
+  }
+}
+
+/* Transparent brand artwork blends into each surface. */
+.brand-logo {
+  display: block;
+  width: 184px;
+  max-width: 100%;
+  height: auto;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.repair-header .brand,
+.repair-footer .brand {
+  min-height: 44px;
+}
+.repair-footer .brand-logo,
+.brand--admin .brand-logo {
+  width: 180px;
+}
+.repair-footer .brand-logo,
+.brand--admin .brand-logo,
+.admin-login__brand .brand-logo,
+.repair-about-note .brand-logo {
+  /* Reverse the dark lettering while retaining the red accents on dark surfaces. */
+  filter: invert(1) hue-rotate(180deg);
+}
+.admin-login__brand > .brand-logo {
+  position: relative;
+  z-index: 1;
+  width: min(70%, 380px);
+}
+.repair-about-note > span {
+  padding: 0;
+}
+.repair-about-note .brand-logo {
+  width: 80%;
+}
+.repair-phone__brand .brand-logo {
+  width: 100px;
+}
+@media (max-width: 960px) {
+  .repair-header .brand-logo,
+  .brand--admin .brand-logo {
+    width: 140px;
+  }
+}
+@media (max-width: 400px) {
+  .repair-header .brand-logo {
+    width: 116px;
+  }
+}

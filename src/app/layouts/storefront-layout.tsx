@@ -2,22 +2,38 @@ import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
 import { setMobileMenuOpen } from '@/features/ui/ui-slice';
 import { GoogleReviewLink, WebsiteActivity } from '@/features/website/website-activity';
+import { shopDetails } from '@/config/shop-details';
+import { useScrollReveals } from '@/features/repair/use-scroll-reveals';
+import { MotionProvider, MotionToggle } from '@/features/repair/motion-provider';
+import { useMotion } from '@/features/repair/motion-context';
+import { BrandLogo } from '@/app/components/brand-logo';
 import { useAppDispatch, useAppSelector } from '../hooks';
 
 const navigation = [
   { label: 'Home', to: '/' },
   { label: 'Services', to: '/services' },
   { label: 'Book a repair', to: '/book-repair' },
-  { label: 'About iFixer', to: '/about' },
+  { label: 'Our Story', to: '/story' },
   { label: 'Contact', to: '/contact' },
 ];
 
 export function StorefrontLayout() {
+  return (
+    <MotionProvider>
+      <StorefrontContent />
+    </MotionProvider>
+  );
+}
+
+function StorefrontContent() {
   const dispatch = useAppDispatch();
   const menuOpen = useAppSelector((state) => state.ui.mobileMenuOpen);
   const customer = useAppSelector((state) => state.session.customer);
   const menuButton = useRef<HTMLButtonElement>(null);
   const location = useLocation();
+  const main = useRef<HTMLElement>(null);
+  const { enabled } = useMotion();
+  useScrollReveals(main, location.pathname, enabled);
   const closeMenu = () => dispatch(setMobileMenuOpen(false));
 
   useEffect(() => {
@@ -45,7 +61,8 @@ export function StorefrontLayout() {
 
   return (
     <>
-      <div className="site-shell repair-site">
+      <div className="site-shell repair-site" data-motion={enabled ? 'on' : 'off'}>
+        <div className="motion-progress" aria-hidden="true" />
         <WebsiteActivity />
         <a className="skip-link" href="#main-content">
           Skip to content
@@ -53,12 +70,7 @@ export function StorefrontLayout() {
         <div className="repair-announcement">A little care. A longer life for your phone.</div>
         <header className="site-header repair-header">
           <NavLink className="brand" to="/" aria-label="iFixer home" onClick={closeMenu}>
-            <span className="brand__mark" aria-hidden="true">
-              iF
-            </span>
-            <span className="brand__name">
-              iFixer<span className="brand__dot">.</span>
-            </span>
+            <BrandLogo />
           </NavLink>
           <nav className="desktop-nav" aria-label="Primary navigation">
             {navigation.map((item) => (
@@ -68,6 +80,7 @@ export function StorefrontLayout() {
             ))}
           </nav>
           <div className="header-actions">
+            <MotionToggle />
             <NavLink className="repair-account-link" to="/account" onClick={closeMenu}>
               {customer?.name?.split(' ')[0] || 'My account'} <span aria-hidden="true">↗</span>
             </NavLink>
@@ -98,18 +111,34 @@ export function StorefrontLayout() {
             </NavLink>
           </nav>
         </header>
-        <main id="main-content" tabIndex={-1}>
+        <main id="main-content" tabIndex={-1} ref={main}>
           <Outlet />
         </main>
         <footer className="site-footer repair-footer">
           <div>
             <NavLink className="brand" to="/" aria-label="iFixer home">
-              <span className="brand__name">iFixer.</span>
+              <BrandLogo />
             </NavLink>
             <p>
               A fresh start for your phone.
               <br />A little less interruption to your day.
             </p>
+            {shopDetails.phoneHref && (
+              <a className="repair-footer__contact" href={shopDetails.phoneHref}>
+                Call {shopDetails.phoneDisplay}
+              </a>
+            )}
+            {shopDetails.whatsappHref && (
+              <a
+                className="repair-footer__contact repair-footer__contact--secondary"
+                href={shopDetails.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp us ↗
+              </a>
+            )}
+            {shopDetails.address && <p className="repair-footer__address">{shopDetails.address}</p>}
           </div>
           <nav className="repair-footer__nav" aria-label="Footer navigation">
             <div>
@@ -117,7 +146,9 @@ export function StorefrontLayout() {
               <NavLink to="/services">Repair services</NavLink>
               <NavLink to="/book-repair">Book a repair</NavLink>
               <NavLink to="/about">About iFixer</NavLink>
+              <NavLink to="/story">Our Story</NavLink>
               <NavLink to="/contact">Contact</NavLink>
+              <NavLink to="/water-damage-policy">Water damage policy</NavLink>
               <GoogleReviewLink>Review us on Google ↗</GoogleReviewLink>
             </div>
             <div>

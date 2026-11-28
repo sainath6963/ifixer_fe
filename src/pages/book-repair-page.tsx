@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { PageMeta } from '@/app/components/page-meta';
 import { BookingForm } from '@/features/repair-bookings/booking-form';
 export function Component() {
@@ -36,6 +36,18 @@ export function Component() {
             <li>Check your booking for confirmation. Diagnosis comes before a final quote.</li>
           </ol>
           <p>No online payment is required to send a request.</p>
+          <p>
+            Water-damaged iPhone? Read our{' '}
+            <Link
+              className="repair-text-link"
+              to="/water-damage-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              water damage policy (English / मराठी) ↗
+            </Link>{' '}
+            before the phone is opened.
+          </p>
           <form
             className="repair-access-form repair-booking-lookup"
             onSubmit={(event) => {

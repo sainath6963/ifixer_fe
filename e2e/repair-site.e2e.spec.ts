@@ -12,6 +12,7 @@ for (const width of [360, 390, 768, 1440]) {
       ['/services', 'Find the right'],
       ['/about', 'Good phones deserve'],
       ['/contact', 'A conversation.'],
+      ['/story', 'Behind the repair.'],
     ]) {
       await page.goto(path);
       await expect(page.getByRole('heading', { level: 1 })).toContainText(heading);
@@ -64,7 +65,7 @@ test('repair enquiry preserves the service, FAQs work with a keyboard and missin
   await page.keyboard.press('Enter');
   await expect(page.getByText(/The cost depends on your phone model/)).toBeVisible();
   await page.goto('/story');
-  await expect(page.getByRole('heading', { level: 1, name: /Good phones deserve/ })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: /Behind the repair/ })).toBeVisible();
 });
 
 for (const width of [360, 390, 768, 1440]) {

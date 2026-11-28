@@ -1,11 +1,12 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { PageMeta } from '@/app/components/page-meta';
 import { shopDetails } from '@/config/shop-details';
-import { repairServices } from '@/features/repair/repair-content';
+import { useRepairShowcaseQuery } from '@/features/repair/repair-showcase-api';
 
 export function Component() {
   const [params] = useSearchParams();
-  const service = repairServices.find((item) => item.id === params.get('service'));
+  const showcase = useRepairShowcaseQuery(false);
+  const service = showcase.data?.items.find((item) => item.slug === params.get('service'));
   const hasContact = Boolean(
     shopDetails.phoneHref || shopDetails.whatsappHref || shopDetails.address,
   );
@@ -28,10 +29,7 @@ export function Component() {
         <p>
           Start with the model and what’s not working. A few details can make all the difference.
         </p>
-        <Link
-          className="repair-button"
-          to={service ? `/book-repair?service=${service.id}` : '/book-repair'}
-        >
+        <Link className="repair-button" to="/book-repair">
           Request a repair visit ↗
         </Link>
       </section>
@@ -66,7 +64,7 @@ export function Component() {
               {shopDetails.phoneHref ? (
                 <a href={shopDetails.phoneHref}>
                   <span>CALL IFIXER</span>
-                  <strong>{shopDetails.phone}</strong>
+                  <strong>{shopDetails.phoneDisplay}</strong>
                   <span>Talk about your repair ↗</span>
                 </a>
               ) : null}

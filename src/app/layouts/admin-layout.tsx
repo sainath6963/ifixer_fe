@@ -5,6 +5,7 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { useLogoutAdminMutation } from '@/features/admin/admin-auth-api';
 import { clearAdmin } from '@/features/session/session-slice';
+import { BrandLogo } from '@/app/components/brand-logo';
 
 const navigation = [
   { label: 'Overview', to: '/admin', end: true },
@@ -14,6 +15,7 @@ const navigation = [
   { label: 'Repair team', to: '/admin/repair/team' },
   { label: 'Repair bookings', to: '/admin/repair/bookings' },
   { label: 'Instagram reels', to: '/admin/repair/reels' },
+  { label: 'Website services', to: '/admin/repair/showcase' },
   { label: 'Website traffic', to: '/admin/website' },
   { label: 'Repair catalog', to: '/admin/repair/services' },
   { label: 'Customers', to: '/admin/customers' },
@@ -70,11 +72,8 @@ export function AdminLayout() {
       </a>
       <aside className="admin-sidebar">
         <div className="admin-sidebar__top">
-          <NavLink className="brand brand--admin" to="/admin">
-            <span className="brand__mark" aria-hidden="true">
-              iF
-            </span>
-            <span className="brand__name">iFixer</span>
+          <NavLink className="brand brand--admin" to="/admin" aria-label="iFixer admin home">
+            <BrandLogo />
           </NavLink>
           <button
             ref={menuButton}

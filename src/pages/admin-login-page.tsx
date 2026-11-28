@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 
 import { RouteLoading } from '@/app/components/route-loading';
+import { BrandLogo } from '@/app/components/brand-logo';
 import { useAppDispatch, useAppSelector } from '@/app/hooks';
 import { useLoginAdminMutation } from '@/features/admin/admin-auth-api';
 import { safeAdminReturnPath } from '@/features/admin/admin-navigation';
@@ -41,7 +42,7 @@ export function Component() {
   return (
     <main className="admin-login">
       <section className="admin-login__brand" aria-hidden="true">
-        <span>iF</span>
+        <BrandLogo />
         <p>Operations / iFixer</p>
       </section>
       <section className="admin-login__panel">

@@ -1,4 +1,20 @@
 /* Public repair surfaces; shared colors also apply to the existing commerce UI. */
+.repair-policy-consent__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-block: 0.75rem;
+  min-height: 44px;
+  line-height: 1.7;
+  cursor: pointer;
+}
+.repair-policy-consent__check input[type='checkbox'] {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0.25rem 0 0;
+  accent-color: var(--color-primary);
+}
 .repair-site {
   --space-page: clamp(1.25rem, 5.5vw, 6rem);
 }
@@ -417,6 +433,76 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.2rem;
 }
+.service-carousel {
+  min-width: 0;
+}
+.service-carousel__rail {
+  --service-gap: 1.2rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--service-gap) * 2) / 3);
+  gap: var(--service-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.35rem;
+  padding: 0.5rem 0.35rem 1.2rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary) var(--color-line);
+}
+.service-carousel__rail .repair-service-card {
+  min-width: 0;
+  scroll-snap-align: start;
+  overflow-wrap: anywhere;
+}
+.service-carousel__controls,
+.service-carousel__navigation {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.service-carousel__controls {
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+.service-carousel__hint {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+.service-carousel__hint > span {
+  color: var(--color-primary);
+  font-size: 1.3rem;
+}
+.service-carousel__count {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  margin-right: 0.5rem;
+}
+.service-carousel__navigation button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid var(--color-primary);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+.service-carousel__navigation button:hover:not(:disabled) {
+  color: var(--color-surface);
+  background: var(--color-primary);
+}
+.service-carousel__navigation button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
 .repair-service-card {
   display: flex;
   flex-direction: column;
@@ -431,6 +517,15 @@
 .repair-service-card:hover {
   transform: translateY(-4px);
   border-color: var(--color-primary);
+}
+.repair-service-card__image,
+.repair-detail-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 3px;
+  margin-bottom: 1.25rem;
 }
 .repair-service-card__top {
   display: flex;
@@ -549,6 +644,20 @@
   line-height: 1.9;
   color: #d9e1dc;
 }
+.repair-footer__contact {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.repair-footer__contact--secondary {
+  margin-top: 0.45rem;
+}
+.repair-footer > div:first-child .repair-footer__address {
+  max-width: 21rem;
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+}
 .repair-footer__nav {
   display: flex;
   gap: 5rem;
@@ -661,6 +770,10 @@
   .repair-card-grid {
     gap: 0.75rem;
   }
+  .service-carousel__rail {
+    --service-gap: 0.9rem;
+    grid-auto-columns: calc((100% - var(--service-gap)) / 2);
+  }
   .repair-service-card {
     padding: 1.25rem;
   }
@@ -704,6 +817,23 @@
   .repair-card-grid,
   .repair-process {
     grid-template-columns: 1fr;
+  }
+  .service-carousel__rail {
+    grid-auto-columns: 88%;
+  }
+  .service-carousel__rail[data-single='true'] {
+    grid-auto-columns: 100%;
+  }
+  .service-carousel__controls {
+    align-items: start;
+  }
+  .service-carousel__hint {
+    max-width: 9rem;
+    font-size: 0.65rem;
+    line-height: 1.6;
+  }
+  .service-carousel__count {
+    margin-right: 0;
   }
   .repair-service-card {
     padding: 1.5rem;
@@ -825,6 +955,60 @@
 .repair-detail-card .repair-text-link {
   align-self: start;
   margin-top: auto;
+}
+.repair-showcase-admin {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+.repair-showcase-admin > section,
+.repair-showcase-editor {
+  min-width: 0;
+}
+.repair-showcase-admin__list {
+  list-style: none;
+  margin: 1rem 0;
+  padding: 0;
+}
+.repair-showcase-admin__list li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  border-bottom: 1px solid var(--color-line);
+  padding: 0.75rem 0;
+}
+.repair-showcase-admin__list img,
+.repair-showcase-admin__placeholder {
+  flex: none;
+  width: 76px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 3px;
+  background: var(--color-surface);
+}
+.repair-showcase-admin__placeholder {
+  display: grid;
+  place-items: center;
+}
+.repair-showcase-admin__list li > div {
+  display: grid;
+  min-width: 0;
+}
+.repair-showcase-admin__list li span,
+.repair-showcase-admin__list li button {
+  font-size: 0.8rem;
+}
+.repair-showcase-editor__preview {
+  width: min(100%, 320px);
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 3px;
+}
+@media (max-width: 800px) {
+  .repair-showcase-admin {
+    grid-template-columns: 1fr;
+  }
 }
 .repair-symbol--audio::after {
   content: '';
@@ -1266,6 +1450,89 @@
   }
   .repair-jump-links a {
     font-size: 0.7rem;
+  }
+}
+/* Finite entrances and pointer-driven depth keep the page calm after it loads. */
+.phone-scene {
+  perspective: 1000px;
+}
+.phone-scene__device {
+  transform-style: preserve-3d;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .repair-site [data-revealed='true'] {
+    animation: repair-reveal 650ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .repair-site [data-reveal]:focus-within,
+  .repair-site [data-reveal]:target {
+    animation: none;
+  }
+  .phone-scene__device {
+    transform: rotateX(var(--phone-tilt-x, 0deg)) rotateY(var(--phone-tilt-y, -6deg));
+    transition: transform 350ms ease-out;
+    animation: repair-phone-arrive 1600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .phone-scene__chip {
+    animation: repair-reveal 1100ms 300ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .phone-scene__chip--battery {
+    animation-delay: 500ms;
+  }
+  .phone-scene__orbit {
+    animation: repair-orbit-arrive 1800ms ease-out backwards;
+  }
+  .service-carousel__navigation button,
+  .repair-service-card .repair-symbol,
+  .repair-service-card__link > span,
+  .repair-button > span,
+  .repair-detail-card {
+    transition:
+      transform 250ms ease,
+      background-color 250ms ease,
+      border-color 250ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .repair-service-card:hover .repair-symbol {
+      transform: translateY(-3px) rotate(-8deg);
+    }
+    .repair-service-card:hover .repair-service-card__link > span,
+    .repair-button:hover > span {
+      transform: translate(3px, -3px);
+    }
+    .repair-detail-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-primary);
+    }
+  }
+}
+@keyframes repair-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes repair-phone-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(35px) rotateX(12deg) rotateY(-28deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotateX(var(--phone-tilt-x, 0deg)) rotateY(var(--phone-tilt-y, -6deg));
+  }
+}
+@keyframes repair-orbit-arrive {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 @media (prefers-reduced-motion: reduce) {
